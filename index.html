@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carmahteos y Alexa</title>
+<meta name="claude:search" content="Juego 2D medieval de aventura en pixel art que se juega en el navegador, en computadora o celular. Se elige entre Carmahteos y Alexa, se cruza un bosque de plataformas con un jefe que lanza pelotas de musgo y luego se explora un mundo abierto con misiones, batallas, comercio, pueblos que gobernar y retos de parkour.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="description" content="Juego 2D medieval: explora, pelea, conquista pueblos y supera retos de parkour. Gratis, en el navegador, Android y Windows.">
+<meta property="og:title" content="Carmahteos y Alexa">
+<meta property="og:description" content="Aventura medieval 2D. Juégalo gratis en el navegador.">
+<meta property="og:image" content="https://roelis01.github.io/Carmahteos-y-Alexa-History/vista.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono192.png"><link rel="apple-touch-icon" href="icono192.png">
+<meta name="theme-color" content="#120d1c">
+<style>
+@font-face{font-family:Jersey;src:url(Jersey15.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:#120d1c;color:#f5e8c8;font:22px/1.25 Jersey,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+#lienzo{display:block;outline:0;position:absolute;inset:0;width:100%;height:100%}
+#portada{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 16px 24vh;text-align:center;background:linear-gradient(#3f8ec8,#9fd0e4 78%)}
+h1{margin:0;font-size:clamp(42px,9vw,92px);font-weight:400;line-height:.95;color:#ffd75a;-webkit-text-stroke:10px #2a1230;paint-order:stroke fill;text-wrap:balance}
+#portada p{margin:0;max-width:34ch;color:#1d1630}
+#suelo{position:absolute;inset:auto 0 0;height:20vh;background:url(pasto_flores.png) repeat-x center top/auto 24vh}
+#portada img{position:absolute;bottom:16vh;height:38vh;image-rendering:auto}
+#car{left:6vw}#ale{right:6vw;transform:scaleX(-1)}
+button{position:relative;z-index:1;min-width:260px;min-height:58px;padding:8px 26px;font:inherit;font-size:30px;color:#fff;background:#5b479c;border:4px solid #ffd75a;outline:4px solid #120d1c;cursor:pointer}
+button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
+#carga{position:relative;z-index:1;width:min(380px,80vw)}
+#riel{height:22px;background:#150f22;border:4px solid #120d1c;margin-bottom:6px}
+#avance{height:100%;width:0;background:#6cd83c}
+#estado{color:#1d1630}
+#bajar{position:absolute;z-index:1;bottom:10px;left:0;right:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}#bajar a{color:#fff;background:#120d1c;padding:10px 16px}
+#gira{display:none;position:fixed;inset:auto 0 0;padding:14px;text-align:center;background:#2b2140;z-index:3}
+[hidden]{display:none!important}
+@media(orientation:portrait) and (pointer:coarse){body.jugando #gira{display:block}#portada img{height:24vh}}
+@media(max-height:480px){#portada p{display:none}#portada{gap:12px}}
+</style>
+</head>
+<body>
+<canvas id="lienzo" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
+<main id="portada">
+  <h1>Carmahteos y Alexa</h1>
+  <p id="nota">Beta 0.1. En el celular juega con la pantalla acostada.</p>
+  <div id="carga"><div id="riel"><div id="avance"></div></div><div id="estado" role="status">Cargando el juego...</div></div>
+  <button id="jugar" hidden>Jugar</button>
+  <div id="suelo"></div>
+  <nav id="bajar"><a href="descargas/CarmahteosYAlexa.apk" download>Descargar para Android</a><a href="descargas/CarmahteosYAlexa_Windows.zip" download>Descargar para Windows</a></nav>
+  <img id="car" src="carmahteos.png" alt="Carmahteos"><img id="ale" src="alexa.png" alt="Alexa">
+</main>
+<div id="gira">Gira el celular para jugar con la pantalla acostada.</div>
+<script src="index.js"></script>
+<script>
+{
+  // El motor (index.wasm) va partido en dos archivos y el juego (index.pck) se llama juego.bin.
+  // Aquí se descargan y se le entregan a Godot como si fueran los originales.
+  const MOTOR = ['motor0.bin', 'motor1.bin'], JUEGO = ['juego.bin'];
+  const TOTAL = 41034996;
+  const $ = id => document.getElementById(id);
+  const fetchReal = window.fetch.bind(window);
+  let bajado = 0;
+
+  async function bajar(nombre) {
+    const r = await fetchReal(nombre);
+    if (!r.ok) throw new Error(nombre + ': ' + r.status);
+    const lector = r.body.getReader(), trozos = [];
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      trozos.push(value);
+      bajado += value.length;
+      const p = Math.min(100, bajado / TOTAL * 100);
+      $('avance').style.width = p + '%';
+      $('estado').textContent = `Cargando el juego: ${Math.floor(bajado / 1e6)} de ${Math.round(TOTAL / 1e6)} MB`;
+    }
+    return trozos;
+  }
+  const juntar = async lista => (await Promise.all(lista.map(bajar))).flat();
+
+  function fallo(e) {
+    console.error(e);
+    $('portada').hidden = false;
+    $('carga').hidden = false;
+    $('jugar').hidden = true;
+    $('estado').textContent = 'No se pudo abrir el juego. Recarga la página para intentarlo otra vez. (' + (e && e.message || e) + ')';
+  }
+
+  async function preparar() {
+    const falta = Engine.getMissingFeatures({ threads: false });
+    if (falta.length) throw new Error('A este navegador le falta: ' + falta.join(', '));
+    const [motor, juego] = await Promise.all([juntar(MOTOR), juntar(JUEGO)]);
+    const listo = { 'index.wasm': new Blob(motor, { type: 'application/wasm' }), 'index.pck': new Blob(juego) };
+    window.fetch = (u, o) => {
+      const n = String(u && u.url || u).split('?')[0].split('/').pop();
+      return listo[n] ? Promise.resolve(new Response(listo[n], { headers: { 'Content-Type': listo[n].type || 'application/octet-stream' } })) : fetchReal(u, o);
+    };
+    $('carga').hidden = true;
+    $('jugar').hidden = false;
+    $('jugar').focus();
+  }
+
+  $('jugar').onclick = async () => {
+    $('jugar').disabled = true;
+    $('jugar').textContent = 'Abriendo...';
+    // en el celular intenta pantalla completa; si no se puede, se juega igual
+    if (matchMedia('(pointer:coarse)').matches) {
+      try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch (_) {}
+    }
+    try {
+      const motor = new Engine({ executable: 'index', mainPack: 'index.pck', canvas: $('lienzo'), canvasResizePolicy: 2, focusCanvas: true, args: [], experimentalVK: false, fileSizes: {}, ensureCrossOriginIsolationHeaders: false, gdextensionLibs: [] });
+      await motor.startGame();
+      $('portada').hidden = true;
+      document.body.classList.add('jugando');
+      $('lienzo').focus();
+    } catch (e) { fallo(e); }
+  };
+  preparar().catch(fallo);
+  // guarda el juego en el aparato para poder abrirlo sin conexión
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
