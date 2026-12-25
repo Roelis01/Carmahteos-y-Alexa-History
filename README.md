@@ -1,8 +1,25 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.7.
+Juego 2D medieval hecho en Godot 4. Beta 0.7.1.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7.1
+
+- Estaciones del año: llueve, nieva, hay tormentas y los árboles se mueven con el viento.
+- Desastres naturales: terremotos, tornados, tormentas de rayos, inundaciones, ventiscas e incendios.
+- Tres jugadores en la misma red Wi-Fi: Carmahteos, Alexa y Fabian.
+- Cada habitante es diferente. Nacen, crecen y envejecen.
+- Se pueden fundar aldeas desde cero, con materiales, dinero y obreros.
+- Obreros por un día (5000 de oro): juntan el material que escojas y lo llevan en una carreta al almacén.
+- Modo historia: ya se puede jugar la de Fabian. La de Carmahteos y Alexa llega con la versión completa.
+- Las islas van en orden y hay que vencer a todos los jefes antes del final.
+- La vida solo se recupera durmiendo, con frutas y con pociones. Los enemigos pegan más fuerte.
+- 5 pociones por 10 de comida, desde la bolsa.
+- A caballo se puede galopar. Si chocas con un árbol sales volando, y los caballos más fuertes lo doblan.
+- Coordenadas en la pantalla y en el mapa.
+- Jefe nuevo: el Faraón, en su pirámide. Al vencerlo da la Espada Azul.
+- Los botones de la pantalla se pueden mover y cambiar de tamaño.
 
 ## Novedades de la Beta 0.7
 
