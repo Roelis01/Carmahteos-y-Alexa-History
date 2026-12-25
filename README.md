@@ -1,8 +1,18 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.3.
+Juego 2D medieval hecho en Godot 4. Beta 0.4.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.4
+
+- Mundo mucho más grande: pueblos separados, vagonetas, caballo, carretas, encargos y minas.
+- Segunda isla con castillos, 36 lugares nuevos y ejércitos de miles. Solo se llega en barco (120,000 de oro).
+- Jefes nuevos: Sr. Barra Más Radioactiva, dos Reyes de las Rocas juntos, la Estatua de la Fuente y Fabian de Valmont.
+- Final de la historia y créditos. Después se puede seguir jugando.
+- Frutas raras, protestas con carteles, música y guardado cada 25 segundos.
+- Modo libre, español e inglés.
+- Dos jugadores en la misma red WiFi o punto de acceso, sin internet (Android y Windows).
 
 ## Novedades de la Beta 0.3
 
