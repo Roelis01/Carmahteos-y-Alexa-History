@@ -1,8 +1,26 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.6.
+Juego 2D medieval hecho en Godot 4. Beta 0.7.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7
+
+- Jefes nuevos y obligatorios antes de Fabian: la Casa Gruñona, el Yeti 2.0 y el Señor Volcán, que da la llave dorada de la mansión.
+- Dos islas nuevas: una a la que se llega en tren y otra en un barco que aguanta la lava (175,000 de oro).
+- Las dos primeras islas son más grandes, con biomas y pueblos nuevos.
+- 28 secretos escondidos y 12 eventos al azar.
+- Se puede entrar a las casas, comprar una, tener familia y adoptar en los orfanatos. Los hijos ayudan en los pueblos.
+- Correr, combos y golpes cargados. Los personajes caminan de frente y de espaldas.
+- Armas, herramientas, edificios y cinco tipos de soldados nuevos.
+- Enemigos nuevos: saqueadores y pirómanos que atacan los pueblos, asesinos, gólems, arañas y más.
+- El compañero opina y da consejos sobre cada jefe y cada bioma.
+- Selector de edad al empezar, una introducción nueva y nuevos dibujos de Fabian.
+- Noches con faroles, clima, mascotas y más pláticas.
+
+Arreglos:
+
+- Arreglo en las monedas que sueltan los enemigos.
 
 ## Novedades de la Beta 0.6
 
