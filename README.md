@@ -1,8 +1,33 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.5.1.
+Juego 2D medieval hecho en Godot 4. Beta 0.6.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.6
+
+- Seis caballos con rapidez, fuerza y mal genio distintos. Si no te quieren, te tiran.
+- Carreras a caballo contra tu compañero o tu amigo, y cuatro carretas.
+- Bandidos y protestantes a caballo. Tu compañero también monta.
+- Biomas nuevos en las dos islas y un jefe secreto en la nieve.
+- Final nuevo si Fabian de Valmont te gana: esa partida ya no se puede continuar.
+- Premio por vencer a la versión mejorada: un arma viviente que acaba con cualquiera de dos golpes, en todas tus partidas, y la portada dorada.
+- Dificultad extrema: un golpe de un jefe borra la partida. Si la terminas, desbloqueas a Fabian y su propia historia.
+- Tutorial de unos 2 minutos: al empezar una partida o desde la portada.
+- "Primeros pasos" en el mundo y "Cómo se juega" en el Menú, con las reglas por temas.
+- Puedes retirarte de una batalla con los soldados que te queden.
+- El botón Atrás de Android cierra ventanas o abre la pausa. Antes cerraba el juego.
+- Al salir de la aplicación se guarda la partida, y hay una copia de respaldo por si se daña.
+
+Arreglos:
+
+- Después de vencer a Valmont, construir la cuarta casa nueva dejaba el pueblo a medio dibujar.
+- Salirse a media batalla ya no quita el ataque enemigo.
+- Los jefes no reviven si caen al mismo tiempo que tú, y no se quedan rodando o disfrazados.
+- Las listas largas de lugares ya no se salen de la pantalla.
+- Una caravana regresa si pierdes el lugar al que iba. Antes la carga desaparecía.
+- Guardar a medio viaje en vagoneta ya no te deja sobre el agua.
+- En el celular, entrar y salir del mundo ya no deja errores de los botones acumulados.
 
 ## Arreglos de la Beta 0.5.1
 
