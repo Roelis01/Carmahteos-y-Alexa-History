@@ -1,8 +1,13 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.4.
+Juego 2D medieval hecho en Godot 4. Beta 0.4.1.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Arreglos de la Beta 0.4.1
+
+- Las bolas del Sr. Barra Radioactiva también te alcanzan si te escondes detrás de él.
+- Los letreros se ven siempre encima del pasto y con letra más grande.
 
 ## Novedades de la Beta 0.4
 
