@@ -1,8 +1,12 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.5.
+Juego 2D medieval hecho en Godot 4. Beta 0.5.1.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Arreglos de la Beta 0.5.1
+
+- La misión de equiparse el arma se cumple con cualquier arma mejor, y ya no se atora si vendes la que te dio el Caballero.
 
 ## Novedades de la Beta 0.5
 
