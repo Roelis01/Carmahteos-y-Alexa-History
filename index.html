@@ -5,9 +5,9 @@
 <title>Carmahteos y Alexa History</title>
 <meta name="claude:search" content="Juego 2D medieval de aventura en pixel art que se juega en el navegador, en computadora o celular. Se elige entre Carmahteos y Alexa, se cruza un bosque de plataformas con un jefe que lanza pelotas de musgo y luego se explora un mundo abierto con misiones, batallas, comercio, pueblos que gobernar y retos de parkour.">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<meta name="description" content="Juego 2D medieval: explora, pelea, conquista pueblos y supera retos de parkour. Gratis, en el navegador, Android y Windows.">
+<meta name="description" content="Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando. Gratis, en el navegador, Android y Windows.">
 <meta property="og:title" content="Carmahteos y Alexa History">
-<meta property="og:description" content="Aventura medieval 2D. Juégalo gratis en el navegador.">
+<meta property="og:description" content="Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando. Gratis en el navegador.">
 <meta property="og:image" content="https://roelis01.github.io/Carmahteos-y-Alexa-History/vista.jpg">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono192.png"><link rel="apple-touch-icon" href="icono192.png">
@@ -34,6 +34,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
 #gira{display:none;position:fixed;inset:auto 0 0;padding:14px;text-align:center;background:#2b2140;z-index:3}
 [hidden]{display:none!important}
 @media(orientation:portrait) and (pointer:coarse){body.jugando #gira{display:block}#portada img{height:24vh}}
+@media(max-width:480px){#bajar{gap:8px}#bajar a{font-size:18px;padding:8px 10px}}
 @media(max-height:480px){#portada p{display:none}#portada{gap:12px}}
 </style>
 </head>
@@ -41,11 +42,11 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
 <canvas id="lienzo" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
 <main id="portada">
   <h1>Carmahteos y Alexa History</h1>
-  <p id="nota">Beta 0.7.1. En el celular juega con la pantalla acostada.</p>
+  <p id="nota">Beta 0.7.2. En el celular juega con la pantalla acostada.</p>
   <div id="carga"><div id="riel"><div id="avance"></div></div><div id="estado" role="status">Cargando el juego...</div></div>
   <button id="jugar" hidden>Jugar</button>
   <div id="suelo"></div>
-  <nav id="bajar"><a href="descargas/CarmahteosYAlexa.apk" download>Descargar para Android</a><a href="descargas/CarmahteosYAlexa_Windows.zip" download>Descargar para Windows</a></nav>
+  <nav id="bajar"><a href="descargas/CarmahteosYAlexa.apk" download>Descargar para Android</a><a href="descargas/CarmahteosYAlexa_Windows.zip" download>Descargar para Windows</a><a href="instalar.html">Cómo instalar</a><a href="privacidad.html">Privacidad</a></nav>
   <img id="car" src="carmahteos.png" alt="Carmahteos"><img id="ale" src="alexa.png" alt="Alexa">
 </main>
 <div id="gira">Gira el celular para jugar con la pantalla acostada.</div>
@@ -55,7 +56,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
   // El motor (index.wasm) va partido en dos archivos y el juego (index.pck) se llama juego.bin.
   // Aquí se descargan y se le entregan a Godot como si fueran los originales.
   const MOTOR = ['motor0.bin', 'motor1.bin'], JUEGO = ['juego.bin'];
-  const TOTAL = 41034996;
+  const TOTAL = 53019128;
   const $ = id => document.getElementById(id);
   const fetchReal = window.fetch.bind(window);
   let bajado = 0;

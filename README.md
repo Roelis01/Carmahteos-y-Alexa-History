@@ -1,8 +1,39 @@
 # Carmahteos y Alexa History
 
-Juego 2D medieval hecho en Godot 4. Beta 0.7.1.
+Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando.
+
+Hecho en Godot 4. Beta 0.7.2.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7.2
+
+- Escuadrones de soldados con nombre, color y capitán. Te siguen, cuidan un lugar o van solos a conquistar, y entran por oleadas.
+- Los capitanes tienen nivel, estadísticas, algo bueno y algo malo. Se puede platicar con ellos para planear la batalla.
+- Los castillos tienen puerta: hay que tirarla para entrar. Hay catapultas para ayudar y arqueros en las torres.
+- Mensajeros entre ciudades y rebeliones.
+- Los otros reinos también se atacan entre ellos.
+- Se pueden domesticar hasta tres lobos.
+- El Caballero se llama Alfredo, y guarda un secreto.
+- La historia de Alfredo, en el modo historia: 4 capítulos y 13 misiones.
+- 48 logros, que se ven desde la portada.
+- Premio por terminar la historia: la Corona de las Dos Islas y Áureo, el caballo de oro, para todas tus partidas.
+- Mochilas: lo que cargas pesa y te hace más lento. Tres cofres en cada casa.
+- Pasar una partida a otro aparato con un código, sin cuenta.
+- Los pueblos tienen más casas, y la gente se viste según dónde vive. Las casas y las adopciones cuestan distinto en cada lugar.
+- El hacha y el pico se ven en la mano al usarlos.
+- La segunda isla tiene menos pueblos y reinos.
+- Barcos 20% más baratos y todo lo que costaba más de 4000, un 7%.
+- Para enfrentar a Fabian ya solo hace falta conquistar todas las aldeas.
+- El bosque del principio ya no se puede saltar.
+- Sr. Barra Radioactiva cambia de ataques y la Casa Gruñona muerde si te acercas.
+- Mejores texturas en el mundo, los iconos y la Espada Azul.
+
+Arreglos:
+
+- Árboles y construcciones que se podían atravesar.
+- El tren iba al revés.
+- Al Faraón ya no se le puede pegar desde el suelo cuando vuela.
 
 ## Novedades de la Beta 0.7.1
 
