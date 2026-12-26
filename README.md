@@ -2,9 +2,13 @@
 
 Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando.
 
-Hecho en Godot 4. Beta 0.7.2.
+Hecho en Godot 4. Beta 0.7.2.1.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7.2.1
+
+- Guardar la partida con tu cuenta de Google, si quieres, y seguirla en otro aparato. Funciona en la página del juego, Android y Windows.
 
 ## Novedades de la Beta 0.7.2
 

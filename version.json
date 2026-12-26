@@ -1,1 +1,1 @@
-{"numero": 11, "version": "Beta 0.7.2", "base": 6, "archivo": "juego.bin", "bytes": 14984848, "sha256": "c780e896d3faf5ec3d54685826712fac89b2bde4bb12d208abdf1b591bb68a6c"}
+{"numero": 12, "version": "Beta 0.7.2.1", "base": 6, "archivo": "juego.bin", "bytes": 14986144, "sha256": "97ad01b40f4fee18eb0d3744ac9741187afb12db66eecf4ab83262bca2338232", "parches": {"11": {"archivo": "parches/11_12.bin", "bytes": 363512, "sha256": "ea601b6f4c7ca8bf135400e0611857be2a81b594396bcd566dfbf61efc7c0521"}}}
