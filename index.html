@@ -31,6 +31,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
 #avance{height:100%;width:0;background:#6cd83c}
 #estado{color:#1d1630}
 #bajar{position:absolute;z-index:1;bottom:10px;left:0;right:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}#bajar a{color:#fff;background:#120d1c;padding:10px 16px}
+#bajar #poner{min-width:0;min-height:0;font-size:inherit;padding:8px 16px;border-width:2px;outline-width:2px}
 #gira{display:none;position:fixed;inset:auto 0 0;padding:14px;text-align:center;background:#2b2140;z-index:3}
 [hidden]{display:none!important}
 @media(orientation:portrait) and (pointer:coarse){body.jugando #gira{display:block}#portada img{height:24vh}}
@@ -42,11 +43,11 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
 <canvas id="lienzo" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
 <main id="portada">
   <h1>Carmahteos y Alexa History</h1>
-  <p id="nota">Beta 0.7.2.1. En el celular juega con la pantalla acostada.</p>
+  <p id="nota">Beta 0.7.3. En el celular juega con la pantalla acostada.</p>
   <div id="carga"><div id="riel"><div id="avance"></div></div><div id="estado" role="status">Cargando el juego...</div></div>
   <button id="jugar" hidden>Jugar</button>
   <div id="suelo"></div>
-  <nav id="bajar"><a href="descargas/CarmahteosYAlexa.apk" download>Descargar para Android</a><a href="descargas/CarmahteosYAlexa_Windows.zip" download>Descargar para Windows</a><a href="instalar.html">Cómo instalar</a><a href="privacidad.html">Privacidad</a></nav>
+  <nav id="bajar"><button id="poner" type="button" hidden>Instalar sin avisos</button><a href="descargas/CarmahteosYAlexa.apk" download>Descargar para Android</a><a href="descargas/CarmahteosYAlexa_Windows.zip" download>Descargar para Windows</a><a href="instalar.html">Cómo instalar</a><a href="privacidad.html">Privacidad</a></nav>
   <img id="car" src="carmahteos.png" alt="Carmahteos"><img id="ale" src="alexa.png" alt="Alexa">
 </main>
 <div id="gira">Gira el celular para jugar con la pantalla acostada.</div>
@@ -56,7 +57,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
   // El motor (index.wasm) va partido en dos archivos y el juego (index.pck) se llama juego.bin.
   // Aquí se descargan y se le entregan a Godot como si fueran los originales.
   const MOTOR = ['motor0.bin', 'motor1.bin'], JUEGO = ['juego.bin'];
-  const TOTAL = 53020424;
+  const TOTAL = 56561848;
   const $ = id => document.getElementById(id);
   const fetchReal = window.fetch.bind(window);
   let bajado = 0;
@@ -115,6 +116,12 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
       $('lienzo').focus();
     } catch (e) { fallo(e); }
   };
+  // Instalar desde el navegador: no baja ningún programa, así que no sale ninguna advertencia
+  let oferta = null;
+  const instalado = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); oferta = e; if (!instalado) $('poner').hidden = false; });
+  window.addEventListener('appinstalled', () => { $('poner').hidden = true; $('nota').textContent = 'Listo: ya tienes el juego entre tus aplicaciones.'; });
+  $('poner').onclick = async () => { if (!oferta) return; oferta.prompt(); await oferta.userChoice; oferta = null; $('poner').hidden = true; };
   preparar().catch(fallo);
   // guarda el juego en el aparato para poder abrirlo sin conexión
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

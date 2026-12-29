@@ -2,9 +2,35 @@
 
 Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando.
 
-Hecho en Godot 4. Beta 0.7.2.1.
+Hecho en Godot 4. Beta 0.7.3.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7.3
+
+- La historia de Fabian ahora tiene 7 capítulos y 31 misiones, y la de Alfredo 6 capítulos y 27 misiones. Pasan hace mucho tiempo, con los familiares de Carmahteos y Alexa.
+- MEGA Fabian da miedo de verdad. Para pelear con él basta con tener todos los pueblos y reinos, sin mejorarlos.
+- Batallas mucho más grandes: hasta 150 soldados por lado a la vez en computadora y 80 en celular o en la página. Si el aparato va lento, entran menos.
+- Pueblos más grandes, con más cosas que hacer, y una casa en venta en cada uno, menos donde hay otro pueblo muy cerca.
+- Carretas y viajeros que van de ciudad en ciudad.
+- Los pueblos se mejoran solos según sus materiales y lo que necesitan.
+- Los hijos pueden ser jefes de pueblos y de reinos completos.
+- El reino produce más, y también un 4% mientras no estás jugando.
+- Se puede contratar el triple de soldados por día.
+- Las armaduras protegen el doble, y más las tres mejores.
+- Más de 1600 árboles y plantas nuevas, de 14 tipos, y pisos nuevos en minas, nieve y lava.
+- Pesca mejorada.
+- Más de 80 sonidos nuevos y 12 canciones.
+- Accesibilidad: tamaño de letra, letra fácil de leer, alto contraste, colores para daltonismo, menos movimiento, volumen por separado, lector en voz alta y una guía por sonido.
+- Menús más cortos, avisos que no se enciman, ayuda con buscador y dos lecciones nuevas: el ejército y gobernar un pueblo.
+- La página de descarga explica cada aviso al instalar y revisa que tu archivo esté completo.
+- Todo es más medieval.
+- El primer Fabian pega un poco más fuerte.
+
+Arreglos:
+
+- Los personajes ya no se atoran en las esquinas ni aparecen dentro de las casas.
+- En algunos pueblos no aparecían todos los edificios que construías.
 
 ## Novedades de la Beta 0.7.2.1
 
