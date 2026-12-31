@@ -2,9 +2,19 @@
 
 Juego de pelea, aventura, exploración y conquista 2D, en un mundo medieval lleno de magia, peligros y monstruos acechando.
 
-Hecho en Godot 4. Beta 0.7.3.1.
+Hecho en Godot 4. Beta 0.7.4.
 
 Jugar: https://roelis01.github.io/Carmahteos-y-Alexa-History/
+
+## Novedades de la Beta 0.7.4
+
+- Todos se mueven al pelear: levantan la espada, tiran del arco, se duelen, ruedan para esquivar, saltan y caen. También los enemigos y los animales.
+- Los enemigos levantan el brazo antes de pegar, así que ahora se puede ver venir el golpe y esquivarlo.
+- Las batallas empiezan en filas: escudos al frente, arqueros atrás, caballos a los lados y estandartes. Las filas se miran, avanzan y chocan.
+- Principio nuevo: una entrada animada, el Sr. Barra Radioactiva te cae encima apenas empiezas y al llegar al campamento hay pelea.
+- El tutorial es más corto y los letreros del bosque ya no están: los consejos salen solo cuando hacen falta.
+- Los avisos de logros ya no tapan el tutorial.
+- Arreglado: el jefe del bosque lanzaba pelotas desde lejos antes de que llegaras con él.
 
 ## Novedades de la Beta 0.7.3.1
 

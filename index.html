@@ -43,7 +43,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
 <canvas id="lienzo" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
 <main id="portada">
   <h1>Carmahteos y Alexa History</h1>
-  <p id="nota">Beta 0.7.3.1. En el celular juega con la pantalla acostada.</p>
+  <p id="nota">Beta 0.7.4. En el celular juega con la pantalla acostada.</p>
   <div id="carga"><div id="riel"><div id="avance"></div></div><div id="estado" role="status">Cargando el juego...</div></div>
   <button id="jugar" hidden>Jugar</button>
   <div id="suelo"></div>
@@ -57,7 +57,7 @@ button:hover{background:#6f59b8}button:focus-visible{outline-color:#fff}
   // El motor (index.wasm) va partido en dos archivos y el juego (index.pck) se llama juego.bin.
   // Aquí se descargan y se le entregan a Godot como si fueran los originales.
   const MOTOR = ['motor0.bin', 'motor1.bin'], JUEGO = ['juego.bin'];
-  const TOTAL = 56569876;
+  const TOTAL = 57656080;
   const $ = id => document.getElementById(id);
   const fetchReal = window.fetch.bind(window);
   let bajado = 0;
